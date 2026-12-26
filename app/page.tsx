@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { supabase, type TemplateItem } from "@/lib/supabase";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
 function getTitle(item: TemplateItem) {
   return item.title || item.name || "Preset tanpa judul";
@@ -31,15 +31,6 @@ export default async function Home() {
       "Konfigurasi Supabase belum tersedia. Tambahkan environment variable.";
   }
 
-  const filteredTemplates = templates.filter((item) => {
-    const source = `${item.category || ""} ${item.app || ""} ${item.platform || ""}`.toLowerCase();
-    return (
-      source.includes("alight") ||
-      source.includes("capcut") ||
-      !item.category && !item.app && !item.platform
-    );
-  });
-
   const channelUrl =
     process.env.NEXT_PUBLIC_WA_CHANNEL_URL ||
     "https://whatsapp.com/channel/0029VbEAb3pHFxP66oemAZ2H";
@@ -49,7 +40,7 @@ export default async function Home() {
       <header className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-violet-400">
-            Rik Template
+            Rik Template • ARIK[TGY]
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
             Katalog Preset
@@ -74,9 +65,9 @@ export default async function Home() {
         </div>
       ) : null}
 
-      {filteredTemplates.length > 0 ? (
+      {templates.length > 0 ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTemplates.map((item) => {
+          {templates.map((item) => {
             const title = getTitle(item);
             const image = getImage(item);
             return (
@@ -87,7 +78,6 @@ export default async function Home() {
               >
                 <div className="aspect-[16/10] overflow-hidden bg-zinc-900">
                   {image ? (
-                    // Supabase can provide arbitrary remote image hosts.
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={image}
